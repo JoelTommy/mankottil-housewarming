@@ -45,6 +45,7 @@
 
   /* shape */
   --r-card: 14px;
+  --r-btn: 10px;
   --r-pill: 999px;
   --shadow-1: 0 10px 28px rgba(0, 0, 0, 0.35);
   --shadow-2: 0 22px 56px rgba(0, 0, 0, 0.5);
@@ -134,7 +135,6 @@ a:focus,
 button:focus {
   outline: 2px solid var(--gold-hi);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 a:focus:not(:focus-visible),
@@ -295,7 +295,7 @@ button:focus:not(:focus-visible) {
   min-height: 48px;
   padding: 12px 26px;
   border: 1px solid var(--gold);
-  border-radius: var(--r-pill);
+  border-radius: var(--r-btn);
   background: var(--gold);
   color: var(--ink);
   font-family: var(--serif);
@@ -382,18 +382,21 @@ button:focus:not(:focus-visible) {
   visibility: hidden;
 }
 
-/* the ink lid: the selected Evening Card — ink #14110F, cream #F3EADF,
-   amber #E8A33D, mono type, 10px radius — lifts up and away like a cover */
+/* the lid: wine-black cover with rose line art and a crimson CTA,
+   graded to lead straight into the red velvet invitation below */
 .lid {
-  --lid-bg: #14110f;
-  --lid-fg: #f3eadf;
-  --lid-accent: #e8a33d;
-  --lid-accent-hi: #f2bc68;
-  --lid-accent-deep: #c98a2c;
-  --lid-accent-ink: #14110f;
-  --lid-muted: #c4b6a2;
-  --lid-line: rgba(243, 234, 223, 0.16);
-  --lid-frame: rgba(232, 163, 61, 0.28);
+  --lid-bg: #190a0d;
+  --lid-fg: #f3e9d6;
+  --lid-accent: #ff9b8a;
+  --lid-accent-hi: #ffb9ab;
+  --lid-accent-deep: #d9584a;
+  --lid-cta: #b32418;
+  --lid-cta-hi: #c92e20;
+  --lid-cta-deep: #8c1a12;
+  --lid-cta-fg: #f6efe2;
+  --lid-muted: #d9c5aa;
+  --lid-line: rgba(243, 233, 214, 0.16);
+  --lid-frame: rgba(255, 155, 138, 0.3);
   grid-column: 1;
   grid-row: 1;
   position: relative;
@@ -411,8 +414,8 @@ button:focus:not(:focus-visible) {
   color: var(--lid-fg);
   font-family: var(--mono);
   background-color: var(--lid-bg);
-  background-image: radial-gradient(120% 70% at 50% 0%, rgba(232, 163, 61, 0.16), rgba(232, 163, 61, 0) 58%),
-    radial-gradient(100% 55% at 50% 100%, rgba(232, 163, 61, 0.08), rgba(232, 163, 61, 0) 62%);
+  background-image: radial-gradient(120% 70% at 50% 0%, rgba(255, 155, 138, 0.14), rgba(255, 155, 138, 0) 58%),
+    radial-gradient(100% 55% at 50% 100%, rgba(179, 36, 24, 0.26), rgba(179, 36, 24, 0) 62%);
   transform-origin: 50% 0%;
   transform: translate3d(0, calc(var(--p) * -101%), 0);
   border-radius: 0 0 calc(var(--p) * 28px) calc(var(--p) * 28px);
@@ -449,9 +452,9 @@ button:focus:not(:focus-visible) {
 .lid-stars .star::before {
   background: radial-gradient(
     circle,
-    rgba(243, 234, 223, 0.5) 0%,
-    rgba(232, 163, 61, 0.26) 32%,
-    rgba(232, 163, 61, 0) 68%
+    rgba(243, 233, 214, 0.5) 0%,
+    rgba(255, 155, 138, 0.26) 32%,
+    rgba(255, 155, 138, 0) 68%
   );
 }
 
@@ -462,9 +465,9 @@ button:focus:not(:focus-visible) {
 .lid-stars .star-red::before {
   background: radial-gradient(
     circle,
-    rgba(232, 163, 61, 0.62) 0%,
-    rgba(232, 163, 61, 0.28) 32%,
-    rgba(232, 163, 61, 0) 68%
+    rgba(232, 57, 44, 0.62) 0%,
+    rgba(255, 155, 138, 0.28) 32%,
+    rgba(255, 155, 138, 0) 68%
   );
 }
 
@@ -482,7 +485,7 @@ button:focus:not(:focus-visible) {
   z-index: 1;
   width: 100%;
   min-width: 0;
-  max-width: 460px;
+  max-width: 560px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -510,6 +513,8 @@ button:focus:not(:focus-visible) {
 .cover-art {
   margin: 0 0 var(--s3);
   height: clamp(72px, 12.5vh, 148px);
+  -webkit-mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(ellipse 58% 54% at 50% 50%, #000 60%, rgba(0, 0, 0, 0) 100%);
 }
 
 .cover-art img {
@@ -522,21 +527,36 @@ button:focus:not(:focus-visible) {
 
 .hero-title {
   margin: 0;
-  font-family: var(--mono);
-  font-size: 1.75rem;
-  font-size: clamp(1.75rem, 7.4vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-size: clamp(2.5rem, 12vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: var(--lid-fg);
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
-.hero-title em {
-  display: block;
-  font-style: normal;
-  font-weight: 700;
+/* each half of "Housewarming" drifts apart and grows as the cover scrolls away */
+.ht-w {
+  display: inline-block;
+  will-change: transform;
+}
+
+.ht-a {
+  transform: translate3d(calc(var(--p) * -20vw), calc(var(--p) * -10vh), 0) rotate(calc(var(--p) * -8deg))
+    scale(calc(1 + var(--p) * 0.12));
+  transform-origin: 100% 60%;
+}
+
+.ht-b {
+  margin-left: 0.03em;
+  font-style: italic;
+  font-weight: 400;
   color: var(--lid-accent);
+  transform: translate3d(calc(var(--p) * 20vw), calc(var(--p) * 10vh), 0) rotate(calc(var(--p) * 8deg))
+    scale(calc(1 + var(--p) * 0.12));
+  transform-origin: 0% 60%;
 }
 
 .lid-date {
@@ -553,10 +573,8 @@ button:focus:not(:focus-visible) {
   width: 100%;
   max-width: 380px;
   margin: var(--s5) 0 0;
-  padding: 0 10px;
-  border: 1px solid var(--lid-line);
-  border-radius: 10px;
-  background: rgba(243, 234, 223, 0.035);
+  border-top: 1px solid var(--lid-line);
+  border-bottom: 1px solid var(--lid-line);
   text-align: left;
 }
 
@@ -565,7 +583,7 @@ button:focus:not(:focus-visible) {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 2px;
+  padding: 9px 2px;
 }
 
 .sched-row + .sched-row {
@@ -605,25 +623,25 @@ button:focus:not(:focus-visible) {
 .cover-cta .btn {
   width: 100%;
   min-height: 52px;
-  border-color: var(--lid-accent);
-  border-radius: 10px;
-  background: var(--lid-accent);
-  color: var(--lid-accent-ink);
+  border-color: var(--lid-cta);
+  border-radius: var(--r-btn);
+  background: var(--lid-cta);
+  color: var(--lid-cta-fg);
   font-family: var(--mono);
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 12px 30px -12px rgba(232, 163, 61, 0.7);
+  box-shadow: 0 12px 30px -12px rgba(179, 36, 24, 0.75);
 }
 
 .cover-cta .btn:hover {
-  background: var(--lid-accent-hi);
-  border-color: var(--lid-accent-hi);
+  background: var(--lid-cta-hi);
+  border-color: var(--lid-cta-hi);
 }
 
 .cover-cta .btn:active {
-  background: var(--lid-accent-deep);
-  border-color: var(--lid-accent-deep);
+  background: var(--lid-cta-deep);
+  border-color: var(--lid-cta-deep);
 }
 
 .cue {
@@ -1192,8 +1210,8 @@ button:focus:not(:focus-visible) {
 /* ───── responsive ───── */
 @media (max-width: 380px) {
   .hero-title {
-    font-size: 1.5rem;
-    font-size: clamp(1.5rem, 7.4vw, 3rem);
+    font-size: 2.25rem;
+    font-size: clamp(2.25rem, 11.5vw, 2.75rem);
   }
 
   .sched-row {
@@ -1250,8 +1268,8 @@ button:focus:not(:focus-visible) {
   }
 
   .hero-title {
-    font-size: 1.6rem;
-    font-size: clamp(1.6rem, 7.2vw, 3rem);
+    font-size: 2rem;
+    font-size: clamp(2rem, 10vw, 3.5rem);
   }
 
   .lid-date {
@@ -1289,7 +1307,7 @@ button:focus:not(:focus-visible) {
   }
 
   .hero-title {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
   }
 
   .lid-date {
@@ -1358,6 +1376,7 @@ button:focus:not(:focus-visible) {
   .fill,
   .art img,
   .cover-art,
+  .ht-w,
   .cue svg {
     transform: none !important;
   }

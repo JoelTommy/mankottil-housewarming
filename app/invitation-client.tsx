@@ -452,7 +452,7 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
             </div>
           </div>
 
-          {/* the lid: ink Evening Card that lifts away like a cover */}
+          {/* the lid: wine-black rose cover that lifts away like a cover */}
           <div className="lid">
             <div className="lid-stars" aria-hidden="true">
               {LID_STARS.map((s, i) => (
@@ -466,8 +466,8 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
 
               <figure className="cover-art">
                 <Image
-                  src="/generated/house-gold.png"
-                  alt="Gold line sketch of Mankottil House among palms"
+                  src="/generated/house-gold-duotone.jpg"
+                  alt="Rose line sketch of Mankottil House among palms"
                   width={1100}
                   height={1335}
                   priority
@@ -475,8 +475,9 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
                 />
               </figure>
 
-              <h1 className="hero-title">
-                Five o&rsquo;clock, <em>Mankottil House</em>
+              <h1 className="hero-title" aria-label="Housewarming">
+                <span className="ht-w ht-a" aria-hidden="true">House</span>
+                <span className="ht-w ht-b" aria-hidden="true">warming</span>
               </h1>
 
               <p className="lid-date">
