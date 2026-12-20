@@ -4,27 +4,21 @@
 
 export const event = {
   house: "Mankottil House",
-  houseMl: "മാങ്കോട്ടിൽ വീട്",
   place: "Mutholapuram, Elanji",
   district: "Ernakulam, Kerala",
   hosts: "Tomy Joseph & family",
-  hostsMl: "ടോമി ജോസഫും കുടുംബവും",
-  inviteMl: ["ടോമി ജോസഫും കുടുംബവും", "സ്നേഹത്തോടെ ക്ഷണിക്കുന്നു"],
   inviteEn: ["Tomy Joseph & family invite you", "to bless our new home."],
+
+  // The one Malayalam line on the page, shown under the invitation.
+  descriptionMl:
+    "ടോമി ജോസഫും കുടുംബവും സ്നേഹത്തോടെ ക്ഷണിക്കുന്നു — പുതിയ വീട്ടിലേക്ക് സ്വാഗതം. ഡിസംബർ 26, ശനിയാഴ്ച, വൈകുന്നേരം 5 മുതൽ മാങ്കോട്ടിൽ വീട്ടിൽ.",
 
   // 26 December 2026, 5 PM IST
   date: "2026-12-26T17:00:00+05:30",
-  timeLabelEn: "5 PM onwards",
-  timeLabelMl: "വൈകുന്നേരം 5 മണി മുതൽ",
+  timeLabelEn: "Evening from 5:00 PM",
+  dinnerEn: "Hearty dinner from 5:30 PM",
 
   mapsUrl: "https://maps.app.goo.gl/YbeyLRt2bG3s9MT46",
-
-  // Hero title cycles through these as you pause on the hero.
-  cycles: [
-    { ml: "വീട് വെഞ്ചരിപ്പ്", en: "Veedu Venchirippu · House Blessing" },
-    { ml: "ഗൃഹപ്രവേശം", en: "Griha Pravesham · Housewarming" },
-    { ml: "പാലുകാച്ചൽ", en: "Paalu Kaachal · The first milk-boil" },
-  ],
 };
 
 export type Event = typeof event;

@@ -1,46 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Chilanka, Manjari, Noto_Serif_Malayalam } from "next/font/google";
+import { JetBrains_Mono, Manjari } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
-  axes: ["opsz"],
-});
-
-const chilanka = Chilanka({
-  subsets: ["malayalam", "latin"],
-  weight: "400",
-  variable: "--font-chilanka",
-});
-
-const notoSerifMl = Noto_Serif_Malayalam({
-  subsets: ["malayalam"],
-  weight: ["400", "700", "900"],
-  variable: "--font-noto-ml",
+  weight: ["400", "500", "700", "800"],
+  variable: "--font-jetbrains",
+  display: "swap",
 });
 
 const manjari = Manjari({
   subsets: ["malayalam", "latin"],
   weight: ["400", "700"],
   variable: "--font-manjari",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "വീട് വെഞ്ചരിപ്പ് · Mankottil House",
+  title: "Housewarming · Mankottil House",
   description:
-    "A bilingual English and Malayalam housewarming invitation for Mankottil House in Elanji, Ernakulam, Kerala, on 26 December 2026. A navy line draws itself down the page as you scroll and leads to a Google Maps button.",
+    "Five o'clock, Mankottil House. Evening opens 5:00 PM, dinner served from 5:30 PM — Saturday 26 December 2026 at Mankottil House, Mutholapuram, Elanji, Ernakulam, Kerala. Get directions on Google Maps.",
   openGraph: {
-    title: "വീട് വെഞ്ചരിപ്പ് · Mankottil House",
+    title: "Housewarming · Mankottil House",
     description:
-      "Join us for prayer, blessing and dinner at Mankottil House, Elanji, Ernakulam — 26 December 2026, 5 PM onwards.",
-    images: ["/generated/mankottil-house.webp"],
+      "Evening opens 5:00 PM, dinner served from 5:30 PM — Saturday 26 December 2026 at Mankottil House, Mutholapuram, Elanji, Ernakulam, Kerala.",
+    images: ["/generated/house-gold.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EFE6D6",
+  themeColor: "#14110F",
 };
 
 export default function RootLayout({
@@ -48,11 +37,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${fraunces.variable} ${chilanka.variable} ${notoSerifMl.variable} ${manjari.variable}`}
-      >
-        {children}
-      </body>
+      <body className={`${jetbrains.variable} ${manjari.variable}`}>{children}</body>
     </html>
   );
 }

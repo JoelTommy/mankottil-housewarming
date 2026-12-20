@@ -13,13 +13,10 @@ function fmt(locale: string, opts: Intl.DateTimeFormatOptions, fallback: string)
 
 export const dateStrings = {
   weekdayEn: fmt("en-IN", { weekday: "long" }, "Saturday"),
-  weekdayMl: fmt("ml-IN", { weekday: "short" }, "ശനി"),
   dayEn: fmt("en-IN", { day: "numeric" }, "26"),
-  dayMl: fmt("ml-IN", { day: "numeric" }, "26"),
   monthYearEn: fmt("en-IN", { month: "long", year: "numeric" }, "December 2026"),
-  monthMl: fmt("ml-IN", { month: "long" }, "ഡിസംബർ"),
   timeEn: event.timeLabelEn,
-  timeMl: event.timeLabelMl,
+  dinnerEn: event.dinnerEn,
 };
 
 export type DateStrings = typeof dateStrings;
