@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e3b8"/>
+      <stop offset="1" stop-color="#c9953f"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#2b070d"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11" fill="none" stroke="#e8c47c" stroke-width="1.6" opacity=".5"/>
+  <!-- four-petal rosette from the carved gold tile reference -->
+  <g fill="url(#gold)" transform="rotate(45 32 32) translate(32 32) scale(.62) translate(-32 -32)" opacity=".8">
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z"/>
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z" transform="rotate(90 32 32)"/>
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z" transform="rotate(180 32 32)"/>
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z" transform="rotate(270 32 32)"/>
+  </g>
+  <g fill="url(#gold)">
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z"/>
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z" transform="rotate(90 32 32)"/>
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z" transform="rotate(180 32 32)"/>
+    <path d="M32 31 C25.5 26 25 15 32 8 C39 15 38.5 26 32 31Z" transform="rotate(270 32 32)"/>
+  </g>
+  <path d="M32 25.5 L38.5 32 L32 38.5 L25.5 32Z" fill="#f6e3b8"/>
+  <path d="M32 29.4 L34.6 32 L32 34.6 L29.4 32Z" fill="#2b070d"/>
+</svg>
