@@ -382,13 +382,15 @@ button:focus:not(:focus-visible) {
   visibility: hidden;
 }
 
-/* the ink lid: Evening Card palette, lifts up and away like a cover */
+/* the ink lid: the selected Evening Card — ink #14110F, cream #F3EADF,
+   amber #E8A33D, mono type, 10px radius — lifts up and away like a cover */
 .lid {
   --lid-bg: #14110f;
   --lid-fg: #f3eadf;
-  --lid-amber: #e8a33d;
-  --lid-amber-hi: #f2bc68;
-  --lid-amber-deep: #c98a2c;
+  --lid-accent: #e8a33d;
+  --lid-accent-hi: #f2bc68;
+  --lid-accent-deep: #c98a2c;
+  --lid-accent-ink: #14110f;
   --lid-muted: #c4b6a2;
   --lid-line: rgba(243, 234, 223, 0.16);
   --lid-frame: rgba(232, 163, 61, 0.28);
@@ -454,7 +456,7 @@ button:focus:not(:focus-visible) {
 }
 
 .lid-stars .star-red {
-  color: var(--lid-amber);
+  color: var(--lid-accent);
 }
 
 .lid-stars .star-red::before {
@@ -502,7 +504,7 @@ button:focus:not(:focus-visible) {
   letter-spacing: 0.28em;
   text-indent: 0.28em;
   text-transform: uppercase;
-  color: var(--lid-amber);
+  color: var(--lid-accent);
 }
 
 .cover-art {
@@ -515,25 +517,26 @@ button:focus:not(:focus-visible) {
   width: auto;
   max-width: 100%;
   object-fit: contain;
+  mix-blend-mode: screen;
 }
 
 .hero-title {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 2.125rem;
-  font-size: clamp(2.125rem, 8.8vw, 3.9rem);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 7.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   color: var(--lid-fg);
   text-wrap: balance;
 }
 
 .hero-title em {
   display: block;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--lid-amber);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--lid-accent);
 }
 
 .lid-date {
@@ -550,8 +553,10 @@ button:focus:not(:focus-visible) {
   width: 100%;
   max-width: 380px;
   margin: var(--s5) 0 0;
-  border-top: 1px solid var(--lid-line);
-  border-bottom: 1px solid var(--lid-line);
+  padding: 0 10px;
+  border: 1px solid var(--lid-line);
+  border-radius: 10px;
+  background: rgba(243, 234, 223, 0.035);
   text-align: left;
 }
 
@@ -560,7 +565,7 @@ button:focus:not(:focus-visible) {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 9px 2px;
+  padding: 10px 2px;
 }
 
 .sched-row + .sched-row {
@@ -587,6 +592,10 @@ button:focus:not(:focus-visible) {
   white-space: nowrap;
 }
 
+.sched-row:nth-child(-n + 2) dd {
+  color: var(--lid-accent);
+}
+
 .cover-cta {
   width: 100%;
   max-width: 380px;
@@ -595,26 +604,26 @@ button:focus:not(:focus-visible) {
 
 .cover-cta .btn {
   width: 100%;
-  min-height: 50px;
-  border-color: var(--lid-amber);
+  min-height: 52px;
+  border-color: var(--lid-accent);
   border-radius: 10px;
-  background: var(--lid-amber);
-  color: #14110f;
+  background: var(--lid-accent);
+  color: var(--lid-accent-ink);
   font-family: var(--mono);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 30px -12px rgba(232, 163, 61, 0.7);
 }
 
 .cover-cta .btn:hover {
-  background: var(--lid-amber-hi);
-  border-color: var(--lid-amber-hi);
+  background: var(--lid-accent-hi);
+  border-color: var(--lid-accent-hi);
 }
 
 .cover-cta .btn:active {
-  background: var(--lid-amber-deep);
-  border-color: var(--lid-amber-deep);
+  background: var(--lid-accent-deep);
+  border-color: var(--lid-accent-deep);
 }
 
 .cue {
@@ -639,7 +648,7 @@ button:focus:not(:focus-visible) {
   width: 16px;
   height: 16px;
   margin-left: 6px;
-  color: var(--lid-amber);
+  color: var(--lid-accent);
   animation: cue-bob 1.8s ease-in-out infinite;
 }
 
@@ -1183,12 +1192,16 @@ button:focus:not(:focus-visible) {
 /* ───── responsive ───── */
 @media (max-width: 380px) {
   .hero-title {
-    font-size: 1.875rem;
-    font-size: clamp(1.875rem, 8.8vw, 3rem);
+    font-size: 1.5rem;
+    font-size: clamp(1.5rem, 7.4vw, 3rem);
+  }
+
+  .sched-row {
+    gap: 8px;
   }
 
   .sched-row dt {
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
   }
 
   .sched-row dd {
@@ -1237,8 +1250,8 @@ button:focus:not(:focus-visible) {
   }
 
   .hero-title {
-    font-size: 1.875rem;
-    font-size: clamp(1.875rem, 8.4vw, 3rem);
+    font-size: 1.6rem;
+    font-size: clamp(1.6rem, 7.2vw, 3rem);
   }
 
   .lid-date {
