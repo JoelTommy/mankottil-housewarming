@@ -74,6 +74,49 @@ function ChevronIcon() {
   );
 }
 
+function Stamp() {
+  const holes: Array<[number, number]> = [];
+  for (let x = 4; x < 44; x += 8) holes.push([x, 0], [x, 54]);
+  for (let y = 4; y < 54; y += 8) holes.push([0, y], [44, y]);
+  return (
+    <svg className="stamp" viewBox="0 0 44 54" aria-hidden="true">
+      <defs>
+        <mask id="stamp-perf">
+          <rect width="44" height="54" fill="#fff" />
+          {holes.map(([cx, cy], i) => (
+            <circle key={i} cx={cx} cy={cy} r="2.6" fill="#000" />
+          ))}
+        </mask>
+      </defs>
+      <g mask="url(#stamp-perf)">
+        <rect width="44" height="54" fill="#fbf7ee" />
+        <rect x="3.5" y="3.5" width="37" height="47" fill="none" stroke="#1e5a3c" strokeWidth="1" />
+        <path
+          d="M11 25 22 15l11 10M14 24v14h16V24M19.5 38v-7h5v7"
+          fill="none"
+          stroke="#123a27"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <path d="M14 44h16M17 47.5h10" fill="none" stroke="#6f4520" strokeWidth="1.1" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+function Postmark() {
+  return (
+    <svg className="postmark" viewBox="0 0 76 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.3">
+        <circle cx="56" cy="20" r="15" />
+        <circle cx="56" cy="20" r="10.5" />
+        <path d="M4 12c6-4 12 4 18 0s12 4 18 0M2 20c6-4 12 4 18 0s12 4 18 0M6 28c6-4 12 4 18 0s12 4 18 0" />
+      </g>
+    </svg>
+  );
+}
+
 function MapsButton({ className = "btn" }: { className?: string }) {
   return (
     <a
@@ -438,6 +481,8 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
           <div className="invite-glow" aria-hidden="true" />
 
           <div className="invite-panel" id="invite" role="region" aria-label="The invitation">
+            <Stamp />
+            <Postmark />
             <span className="tape" aria-hidden="true" />
             <p className="kicker">You&rsquo;re invited</p>
             <h2 className="invite-title">
