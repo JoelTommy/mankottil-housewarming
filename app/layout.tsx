@@ -20,9 +20,9 @@ const siteUrl = "https://mankottil-housewarming.vercel.app";
 const shareTitle = "You’re Invited · Housewarming at Mankottil House";
 const shareDescription =
   "Tomy Joseph & family invite you to the housewarming at Mankottil House — Saturday, 26 December 2026, evening from 5:00 PM, dinner from 5:30 PM.";
-// ?v=2 busts the link-preview cache so WhatsApp fetches the invitation card
-// instead of the older house image it scraped before.
-const shareImage = `${siteUrl}/og-invite.jpg?v=2`;
+// ?v=3 busts the link-preview cache so WhatsApp fetches the new ivory-and-green
+// invitation card instead of the earlier maroon one.
+const shareImage = `${siteUrl}/og-invite.jpg?v=3`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,11 +55,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#190a0d",
+  themeColor: "#f6f1e6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -71,7 +71,17 @@ export default function RootLayout({
       className={`${fraunces.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        {/* Shows the cover only in a fresh tab: once unlocked, sessionStorage
+            keeps it out of the way for the rest of the visit. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var h=document.documentElement;try{if(sessionStorage.getItem('mk-cover')==='1')return}catch(e){}h.classList.add('cover-on');})();",
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
