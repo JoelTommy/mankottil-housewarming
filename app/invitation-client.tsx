@@ -5,6 +5,49 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { event } from "./config";
 import type { DateStrings } from "./dates";
 
+// ── twinkling stars on the velvet night ──────────────────────────────
+const STAR_PATH =
+  "M12 0C12.9 6.6 16.5 10.2 24 12C16.5 13.8 12.9 17.4 12 24C11.1 17.4 7.5 13.8 0 12C7.5 10.2 11.1 6.6 12 0Z";
+
+type StarSpec = { x: number; y: number; s: number; d: number; depth: number; red?: boolean };
+
+const STARS: StarSpec[] = [
+  { x: 8, y: 10, s: 14, d: 0, depth: 1, red: true },
+  { x: 22, y: 27, s: 10, d: 1.4, depth: 0.7 },
+  { x: 88, y: 8, s: 18, d: 0.6, depth: 1.1 },
+  { x: 74, y: 21, s: 11, d: 2.2, depth: 0.6, red: true },
+  { x: 94, y: 39, s: 13, d: 1.1, depth: 1 },
+  { x: 6, y: 44, s: 17, d: 2.8, depth: 1.1, red: true },
+  { x: 16, y: 66, s: 11, d: 0.3, depth: 0.8 },
+  { x: 90, y: 62, s: 15, d: 1.9, depth: 1, red: true },
+  { x: 78, y: 80, s: 10, d: 3.1, depth: 0.7 },
+  { x: 8, y: 88, s: 13, d: 1.2, depth: 1, red: true },
+  { x: 34, y: 6, s: 9, d: 2.5, depth: 0.6 },
+  { x: 58, y: 12, s: 12, d: 0.9, depth: 0.9, red: true },
+  { x: 46, y: 91, s: 12, d: 2, depth: 0.8 },
+  { x: 64, y: 94, s: 9, d: 0.5, depth: 0.6, red: true },
+  { x: 28, y: 50, s: 8, d: 3.4, depth: 0.6 },
+  { x: 96, y: 87, s: 12, d: 1.6, depth: 1 },
+  { x: 52, y: 42, s: 8, d: 2.6, depth: 0.5, red: true },
+  { x: 40, y: 74, s: 9, d: 0.2, depth: 0.7 },
+];
+
+function Star({ x, y, s, d, depth, red }: StarSpec) {
+  const style = {
+    left: `${x}%`,
+    top: `${y}%`,
+    width: s,
+    height: s,
+    "--d": `${d}s`,
+    "--depth": depth,
+  } as CSSProperties;
+  return (
+    <svg className={red ? "star star-red" : "star"} style={style} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={STAR_PATH} fill="currentColor" />
+    </svg>
+  );
+}
+
 function PinIcon() {
   return (
     <svg
@@ -18,23 +61,6 @@ function PinIcon() {
     >
       <path d="M12 21s-7-5.4-7-11a7 7 0 1 1 14 0c0 5.6-7 11-7 11Z" />
       <circle cx="12" cy="10" r="2.6" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      className="btn-arrow"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M7 17 17 7M9 7h8v8" />
     </svg>
   );
 }
@@ -55,10 +81,10 @@ function ChevronIcon() {
   );
 }
 
-function DirectionsButton() {
+function MapsButton({ className = "btn" }: { className?: string }) {
   return (
     <a
-      className="btn btn-primary"
+      className={className}
       href={event.mapsUrl}
       target="_blank"
       rel="noopener noreferrer"
@@ -66,7 +92,6 @@ function DirectionsButton() {
     >
       <PinIcon />
       <span>Get directions</span>
-      <ArrowIcon />
     </a>
   );
 }
@@ -78,10 +103,10 @@ type LottieAnim = {
 };
 type LottieGlobal = { lottie?: { loadAnimation: (o: object) => LottieAnim } };
 
-// Grade the family Lottie's palette into the Evening Card: rose → amber, slate → cream.
+// Grade the family Lottie's palette into Velvet & Gold: rose → gold, slate → cream.
 const MASCOT_GRADE: Record<string, number[]> = {
-  "0.8706,0.3491,0.4": [0.9098, 0.6392, 0.2392],
-  "0.18,0.2,0.22": [0.9529, 0.9176, 0.8745],
+  "0.8706,0.3491,0.4": [0.9098, 0.7686, 0.4863],
+  "0.18,0.2,0.22": [0.9529, 0.9137, 0.8392],
 };
 
 function gradeMascot(node: unknown): void {
@@ -99,33 +124,76 @@ function gradeMascot(node: unknown): void {
 
 const item = (i: number) => ({ "--i": i }) as CSSProperties;
 
+const NOSCRIPT_CSS =
+  ".reveal,.reveal-left,.reveal-pop{opacity:1!important;transform:none!important}" +
+  ".cover{height:auto!important}.cover-stage{position:relative!important;height:auto!important;display:block!important;overflow:visible!important;padding-top:48px;padding-bottom:48px}" +
+  ".cover-face{opacity:1!important;transform:none!important;margin:0 auto;pointer-events:auto!important}" +
+  ".cover-fill,.cover-art,.ht-a,.ht-b,.cue,.sky,.star,.fill,.art img{transform:none!important}" +
+  ".invite-glow{display:none!important}" +
+  ".invite-panel{visibility:visible!important;opacity:1!important;transform:none!important;margin:48px auto 0!important}";
+
 export default function InvitationClient({ dateStrings: d }: { dateStrings: DateStrings }) {
-  const pageRef = useRef<HTMLElement>(null);
+  const coverRef = useRef<HTMLElement>(null);
+  const skyRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const famRef = useRef<HTMLDivElement>(null);
   const footRef = useRef<HTMLElement>(null);
 
   const openInvite = () => {
-    document.getElementById("invite")?.scrollIntoView({ block: "start" });
+    const anchor = document.getElementById("open");
+    if (!anchor) return;
+    const y =
+      anchor.getBoundingClientRect().top +
+      (window.pageYOffset || document.documentElement.scrollTop || 0);
+    window.scrollTo(0, y);
   };
 
-  // Scroll progress drives the top rule, and every [data-parallax] artwork
-  // drifts against the scroll. Reduced-motion visitors get the rule only.
+  // Scroll drives the pinned cover (lift, part, panel rise), the star drift,
+  // the top thread and the artwork parallax. Every value is a CSS custom
+  // property, so the browser only recomputes transforms — cheap on phones.
   useEffect(() => {
-    const page = pageRef.current;
-    if (!page) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const arts = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
+    const cover = coverRef.current;
+    const sky = skyRef.current;
+    const bar = barRef.current;
+    if (!cover || !sky || !bar) return;
+
+    const root = document.documentElement;
+    const hasMM = typeof window.matchMedia === "function";
+    const reduce = hasMM && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stage = cover.querySelector<HTMLElement>(".cover-stage");
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let raf = 0;
+    let lastVh = 0;
 
     const update = () => {
       raf = 0;
-      const vh = window.innerHeight;
-      const max = Math.max(1, document.documentElement.scrollHeight - vh);
-      page.style.setProperty("--prog", Math.min(1, Math.max(0, window.scrollY / max)).toFixed(4));
+      const vh = window.innerHeight || root.clientHeight || 1;
+      const y = window.pageYOffset || root.scrollTop || 0;
+
+      if (vh !== lastVh) {
+        lastVh = vh;
+        root.style.setProperty("--vh", (vh * 0.01).toFixed(2) + "px");
+      }
+
+      const max = root.scrollHeight - vh;
+      bar.style.setProperty("--prog", max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : "0");
+
       if (reduce) return;
-      for (const el of arts) {
-        const host = el.parentElement ?? el;
-        const r = host.getBoundingClientRect();
+
+      sky.style.setProperty("--sy", String(Math.round(y)));
+
+      const top = cover.getBoundingClientRect().top + y;
+      const stageH = stage ? stage.offsetHeight : vh;
+      const range = Math.max(1, cover.offsetHeight - stageH);
+      const p = Math.min(1, Math.max(0, (y - top) / range));
+      const q = Math.min(1, Math.max(0, (p - 0.34) / 0.56));
+      cover.style.setProperty("--p", p.toFixed(4));
+      cover.style.setProperty("--q", q.toFixed(4));
+      if (q > 0.25) cover.setAttribute("data-open", "1");
+      else cover.removeAttribute("data-open");
+
+      for (const el of sections) {
+        const r = el.getBoundingClientRect();
         const c = (r.top + r.height / 2 - vh / 2) / vh;
         el.style.setProperty("--par", Math.max(-1.2, Math.min(1.2, c)).toFixed(3));
       }
@@ -137,9 +205,11 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.addEventListener("orientationchange", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("orientationchange", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
@@ -147,7 +217,9 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
   // Sections rise into view as they are scrolled to.
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const hasMM = typeof window.matchMedia === "function";
+    const reduce = hasMM && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) {
       els.forEach((el) => el.classList.add("in"));
       return;
     }
@@ -167,14 +239,17 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
   }, []);
 
   // Family mascot: loading shows the static sketch (breathing), success swaps
-  // in the graded Lottie, failure leaves the static sketch in place.
+  // in the graded Lottie, failure leaves the static sketch in place. The
+  // player is fetched only when the finale comes near the viewport.
   useEffect(() => {
     const famEl = famRef.current;
     const foot = footRef.current;
     if (!famEl || !foot) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hasMM = typeof window.matchMedia === "function";
+    const still = hasMM && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let fam: LottieAnim | null = null;
     let io: IntersectionObserver | null = null;
+    let loader: IntersectionObserver | null = null;
     let cancelled = false;
     let script: HTMLScriptElement | null = null;
 
@@ -187,10 +262,10 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
       }
       fetch("/generated/family-mascot.json")
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error("mascot fetch failed"))))
-        .then((data) => {
+        .then((data: unknown) => {
           if (cancelled) return;
           gradeMascot(data);
-          famEl.replaceChildren();
+          while (famEl.firstChild) famEl.removeChild(famEl.firstChild);
           fam = lottie.loadAnimation({
             container: famEl,
             renderer: "svg",
@@ -199,7 +274,7 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
             animationData: data,
           });
           famEl.classList.add("ready");
-          if (still) {
+          if (still || !("IntersectionObserver" in window)) {
             fam.goToAndStop(60, true);
             return;
           }
@@ -210,311 +285,265 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
                 if (e.isIntersecting) fam.play();
                 else fam.pause();
               }),
-            { threshold: 0.2 },
+            { threshold: 0.15 },
           );
           io.observe(foot);
         })
         .catch(() => famEl.classList.add("failed"));
     };
 
-    if ((window as unknown as LottieGlobal).lottie) {
-      boot();
-    } else {
+    const start = () => {
+      if ((window as unknown as LottieGlobal).lottie) {
+        boot();
+        return;
+      }
       script = document.createElement("script");
       script.src = "/vendor/lottie_light.min.js";
       script.async = true;
       script.onload = boot;
       script.onerror = () => famEl.classList.add("failed");
       document.body.appendChild(script);
+    };
+
+    if ("IntersectionObserver" in window) {
+      loader = new IntersectionObserver(
+        (es) => {
+          if (es.some((e) => e.isIntersecting)) {
+            if (loader) {
+              loader.disconnect();
+              loader = null;
+            }
+            start();
+          }
+        },
+        { rootMargin: "500px 0px" },
+      );
+      loader.observe(foot);
+    } else {
+      start();
     }
 
     return () => {
       cancelled = true;
-      io?.disconnect();
-      fam?.pause();
-      script?.remove();
+      if (loader) loader.disconnect();
+      if (io) io.disconnect();
+      if (fam) fam.pause();
+      if (script && script.parentNode) script.parentNode.removeChild(script);
     };
   }, []);
 
   return (
-    <main className="page" ref={pageRef}>
-      <a className="skip" href="#invite">
+    <main className="page">
+      <a className="skip" href="#open">
         Skip to the invitation
       </a>
-      <div className="progress" aria-hidden="true" />
+      <div className="progress" ref={barRef} aria-hidden="true" />
 
-      {/* ── first screen: the clipped schedule card, directions as the loudest element ── */}
-      <header className="hero" id="top">
-        <div className="hero-bg" aria-hidden="true">
-          <Image className="hero-squiggle" src="/generated/ref-squiggle.png" alt="" width={736} height={1104} priority />
-        </div>
+      <div className="sky" ref={skyRef} aria-hidden="true">
+        {STARS.map((s, i) => (
+          <Star key={i} {...s} />
+        ))}
+      </div>
 
-        <div className="wrap hero-wrap">
-          <div className="topbar">
-            <p className="eyebrow">
-              <span className="dot" aria-hidden="true" />
-              Ernakulam · Kerala
-            </p>
-            <p className="tag">26 Dec 2026</p>
+      {/* ── cover: the house, the date and the directions on the first screen ── */}
+      <section className="cover" id="top" ref={coverRef} aria-label="Housewarming invitation">
+        <span className="open-anchor" id="open" aria-hidden="true" />
+
+        <div className="cover-stage">
+          <div className="cover-fill" aria-hidden="true">
+            <Image src="/generated/ref-squiggle.png" alt="" width={736} height={1104} sizes="70vw" />
           </div>
 
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <p className="kicker" style={item(0)}>
-                <span className="kicker-mark" aria-hidden="true" />
-                Housewarming
-              </p>
+          <div className="cover-face">
+            <p className="eyebrow">With God&rsquo;s grace</p>
 
-              <h1 className="hero-title" style={item(1)}>
-                Five o&rsquo;clock, <span>Mankottil House</span>
-              </h1>
-
-              <section className="card schedule" aria-label="Evening schedule" style={item(2)}>
-                <p className="schedule-date">
-                  <span>{d.weekdayEn}, {d.dayEn} {d.monthYearEn}</span>
-                </p>
-                <ul>
-                  <li>
-                    <span className="s-k">Evening opens</span> <span className="s-v">5:00 PM</span>
-                  </li>
-                  <li>
-                    <span className="s-k">Dinner served from</span> <span className="s-v">5:30 PM</span>
-                  </li>
-                  <li>
-                    <span className="s-k">Venue</span>{" "}
-                    <span className="s-v">{event.house}, Mutholapuram</span>
-                  </li>
-                </ul>
-                <p className="schedule-pin">
-                  <PinIcon />
-                  Pin saved for Mutholapuram
-                </p>
-              </section>
-
-              <div className="hero-cta" style={item(3)}>
-                <DirectionsButton />
-                <button type="button" className="cue" onClick={openInvite}>
-                  <span>Scroll for the long version</span>
-                  <ChevronIcon />
-                </button>
-                {/* Lets the cue work before React hydrates: scrolls to the invitation. */}
-                <script
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      "(function(){var b=document.querySelector('button.cue');if(!b)return;b.addEventListener('click',function(){var o=document.getElementById('invite');if(o)o.scrollIntoView();},{once:true});})();",
-                  }}
-                />
-              </div>
-
-              <p className="lede" style={item(4)}>
-                Arrival, dinner time and the route are all in the first glance. Scroll for the long
-                version: how to get there, what to expect, and the evening in Malayalam.
-              </p>
-            </div>
-
-            <figure className="card hero-art" style={item(2)}>
-              <div className="hero-art-img" data-parallax>
-                <Image
-                  src="/generated/house-gold.png"
-                  alt="Gold line sketch of Mankottil House among palms"
-                  width={1100}
-                  height={1335}
-                  priority
-                  sizes="(min-width: 900px) 46vw, 100vw"
-                />
-              </div>
-              <figcaption>
-                <span>Mankottil House</span>
-                <span>Mutholapuram · Elanji</span>
-              </figcaption>
+            <figure className="cover-art">
+              <Image
+                src="/generated/house-gold.png"
+                alt="Gold line sketch of Mankottil House among palms"
+                width={1100}
+                height={1335}
+                priority
+                sizes="(min-width: 900px) 360px, 60vw"
+              />
             </figure>
+
+            <h1 className="hero-title" aria-label="Housewarming">
+              <span className="ht-w ht-a" aria-hidden="true">
+                House
+              </span>
+              <em className="ht-w ht-b" aria-hidden="true">
+                warming
+              </em>
+            </h1>
+
+            <p className="cover-when">
+              <span className="cw-date">
+                {d.weekdayEn}, {d.dayEn} {d.monthYearEn}
+              </span>
+              <span className="cw-time">
+                <span>5:00 PM</span> onwards <i aria-hidden="true">·</i> Dinner from{" "}
+                <span>5:30 PM</span>
+              </span>
+            </p>
+            <p className="cover-where">
+              {event.house} <i aria-hidden="true">·</i> {event.place}
+            </p>
+
+            <div className="cover-cta">
+              <MapsButton />
+            </div>
+
+            <button type="button" className="cue" onClick={openInvite}>
+              <span>Scroll to open the invitation</span>
+              <ChevronIcon />
+            </button>
+            {/* Lets the cue work before React hydrates: scrolls to the #open anchor. */}
+            <script
+              dangerouslySetInnerHTML={{
+                __html:
+                  "(function(){var b=document.querySelector('button.cue');if(!b)return;b.addEventListener('click',function(){var o=document.getElementById('open');if(o)o.scrollIntoView();},{once:true});})();",
+              }}
+            />
           </div>
-        </div>
-      </header>
 
-      {/* ── 01 the invitation ── */}
-      <section className="section" id="invite">
-        <div className="wrap">
-          <div className="invite-grid">
-            <div className="sec-head reveal">
-              <p className="kicker">
-                <span className="kicker-mark" aria-hidden="true" />
-                01 · The Invitation
-              </p>
-              <h2 className="sec-title">
-                {event.inviteEn[0]} <span>{event.inviteEn[1]}</span>
-              </h2>
-            </div>
+          <div className="invite-glow" aria-hidden="true" />
 
-            <div className="invite-body">
-              <div className="card ml-card reveal" style={item(1)}>
-                <Image
-                  className="ml-tile"
-                  src="/generated/ref-tile.jpg"
-                  alt=""
-                  width={600}
-                  height={600}
-                  sizes="64px"
-                />
-                <div>
-                  <p className="ml-label">In Malayalam</p>
-                  <p className="desc-ml" lang="ml">
-                    {event.descriptionMl}
-                  </p>
-                </div>
+          <div className="invite-panel" id="invite" role="region" aria-label="The invitation">
+            <p className="kicker">You&rsquo;re invited</p>
+            <h2 className="invite-title">
+              {event.inviteEn[0]} <em>{event.inviteEn[1]}</em>
+            </h2>
+            <dl className="facts">
+              <div className="fact">
+                <dt>Date</dt>
+                <dd>
+                  {d.weekdayEn}, {d.dayEn} {d.monthYearEn}
+                </dd>
               </div>
-
-              <dl className="facts">
-                <div className="card fact reveal" style={item(2)}>
-                  <dt>Date</dt>
-                  <dd>
-                    {d.weekdayEn}, {d.dayEn} {d.monthYearEn}
-                  </dd>
-                </div>
-                <div className="card fact reveal" style={item(3)}>
-                  <dt>Time</dt>
-                  <dd>
-                    {event.timeLabelEn}
-                    <span>{event.dinnerEn}</span>
-                  </dd>
-                </div>
-                <div className="card fact reveal" style={item(4)}>
-                  <dt>Venue</dt>
-                  <dd>
-                    {event.house}
-                    <span>
-                      {event.place}, {event.district}
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-            </div>
+              <div className="fact">
+                <dt>Time</dt>
+                <dd>
+                  {event.timeLabelEn}
+                  <span>{event.dinnerEn}</span>
+                </dd>
+              </div>
+              <div className="fact">
+                <dt>Venue</dt>
+                <dd>
+                  {event.house}
+                  <span>
+                    {event.place}, {event.district}
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <MapsButton />
           </div>
         </div>
       </section>
 
-      {/* ── 02 the evening: 5:00 and 5:30, with the dinner table ── */}
-      <section className="section" id="evening">
-        <div className="fill fill-circles" aria-hidden="true" data-parallax>
-          <Image src="/generated/ref-circles.png" alt="" width={406} height={1192} />
+      {/* ── the evening: 5:00 and 5:30, with the dinner table ── */}
+      <section className="sec evening" id="evening" data-parallax>
+        <div className="fill fill-evening" aria-hidden="true">
+          <Image src="/generated/ref-arches.png" alt="" width={900} height={1599} />
         </div>
-        <div className="wrap">
-          <div className="sec-head reveal">
-            <p className="kicker">
-              <span className="kicker-mark" aria-hidden="true" />
-              02 · The Evening
-            </p>
-            <h2 className="sec-title">
-              From <span>five o&rsquo;clock</span>
-            </h2>
-            <p className="sec-lead">
-              The house opens at five and dinner is served from half past. Arrive when you can —
-              the table stays laid through the evening.
-            </p>
-          </div>
-
-          <div className="evening-grid">
-            <ol className="timeline">
-              <li className="card reveal" style={item(1)}>
+        <div className="sec-in">
+          <div className="evening-copy">
+            <div className="reveal reveal-left">
+              <p className="kicker">The Evening</p>
+              <h2 className="sec-title">
+                From <em>five o&rsquo;clock</em>
+              </h2>
+              <p className="sec-lead">
+                The house opens at five and dinner is served from half past. Arrive when you can —
+                the table stays laid through the evening.
+              </p>
+            </div>
+            <ul className="timeline">
+              <li className="reveal reveal-left" style={item(1)}>
                 <span className="t-time">
-                  5:00 <small>PM</small>
+                  5:00<small>PM onwards</small>
                 </span>
                 <div>
-                  <p className="t-title">Evening opens</p>
+                  <p className="t-en">The evening begins</p>
                   <p className="t-desc">Arrival and greetings at the house.</p>
                 </div>
               </li>
-              <li className="card reveal" style={item(2)}>
+              <li className="reveal reveal-left" style={item(2)}>
                 <span className="t-time">
-                  5:30 <small>PM</small>
+                  5:30<small>PM onwards</small>
                 </span>
                 <div>
-                  <p className="t-title">Hearty dinner is served</p>
-                  <p className="t-desc">A full Kerala dinner on the table.</p>
+                  <p className="t-en">Dinner is served</p>
+                  <p className="t-desc">A hearty dinner, with plenty to go around.</p>
                 </div>
               </li>
-            </ol>
-
-            <figure className="card art-card reveal" style={item(3)}>
-              <div className="art-par" data-parallax>
-                <Image
-                  src="/generated/dinner-table-gold.png"
-                  alt="Gold line drawing of a dinner table set with candles, glasses, grapes and plates"
-                  width={1110}
-                  height={832}
-                  sizes="(min-width: 900px) 580px, 92vw"
-                />
-              </div>
-            </figure>
+            </ul>
           </div>
+
+          <figure className="art art-dinner reveal reveal-pop" style={item(3)}>
+            <Image
+              src="/generated/dinner-table-gold.png"
+              alt="Gold line drawing of a dinner table set with candles, glasses, grapes and plates"
+              width={1110}
+              height={832}
+              sizes="(min-width: 900px) 540px, 92vw"
+            />
+          </figure>
         </div>
       </section>
 
-      {/* ── 03 the venue: the house sketch, address and route ── */}
-      <section className="section" id="venue">
-        <div className="fill fill-squiggle" aria-hidden="true" data-parallax>
-          <Image src="/generated/ref-squiggle.png" alt="" width={736} height={1104} />
+      {/* ── the venue: the house sketch, address and route ── */}
+      <section className="sec venue" id="venue" data-parallax>
+        <div className="fill fill-venue" aria-hidden="true">
+          <Image src="/generated/ref-circles.png" alt="" width={406} height={1192} />
         </div>
-        <div className="wrap">
-          <div className="sec-head reveal">
-            <p className="kicker">
-              <span className="kicker-mark" aria-hidden="true" />
-              03 · The Venue
-            </p>
+        <div className="sec-in">
+          <header className="sec-head reveal reveal-pop">
+            <p className="kicker">The Venue</p>
             <h2 className="sec-title">
-              Find your <span>way home</span>
+              Find your <em>way home</em>
             </h2>
-          </div>
+          </header>
 
-          <div className="venue-grid">
-            <figure className="card art-card venue-art reveal" style={item(1)}>
-              <div className="art-par" data-parallax>
-                <Image
-                  src="/generated/house-sketch-gold.png"
-                  alt="Gold line sketch of Mankottil House with a palm tree"
-                  width={1110}
-                  height={832}
-                  sizes="(min-width: 900px) 580px, 92vw"
-                />
-              </div>
-            </figure>
+          <figure className="art venue-art reveal reveal-pop" style={item(1)}>
+            <Image
+              src="/generated/house-gold.png"
+              alt="Gold line sketch of Mankottil House among palms"
+              width={1100}
+              height={1335}
+              sizes="(min-width: 900px) 400px, 88vw"
+            />
+          </figure>
 
-            <div className="card venue-info reveal" style={item(2)}>
-              <p className="kicker">
-                <span className="kicker-mark" aria-hidden="true" />
-                The address
-              </p>
-              <address className="addr">
-                <p className="addr-house">{event.house}</p>
-                <p>
-                  {event.place}
-                  <br />
-                  {event.district}
-                </p>
-              </address>
-              <ul className="route-steps">
-                <li>
-                  <span>01</span> Tap Get directions — Google Maps opens with the route.
-                </li>
-                <li>
-                  <span>02</span> The pin is saved for Mutholapuram, Elanji.
-                </li>
-              </ul>
-              <DirectionsButton />
-            </div>
-          </div>
+          <address className="addr reveal" style={item(2)}>
+            <p className="addr-house">{event.house}</p>
+            <p>
+              {event.place}
+              <br />
+              {event.district}
+            </p>
+          </address>
+          <p className="addr-pin reveal" style={item(3)}>
+            <PinIcon />
+            Pin saved for Mutholapuram, Elanji
+          </p>
+          <MapsButton className="btn reveal" />
         </div>
       </section>
 
       {/* ── finale: the family animation and the hosts ── */}
-      <footer className="finale" id="finale" ref={footRef}>
-        <div className="checker-hem" aria-hidden="true">
+      <footer className="finale" id="finale" ref={footRef} data-parallax>
+        <div className="fill fill-finale-tile" aria-hidden="true">
+          <Image src="/generated/ref-tile.jpg" alt="" width={600} height={600} />
+        </div>
+        <div className="fill fill-finale-checker" aria-hidden="true">
           <Image src="/generated/ref-checker.png" alt="" width={768} height={1364} />
         </div>
-        <div className="wrap finale-inner">
+        <div className="finale-in">
           <div className="finale-rule reveal" aria-hidden="true" />
           <p className="kicker reveal" style={item(1)}>
-            <span className="kicker-mark" aria-hidden="true" />
             With love
           </p>
           <p className="finale-en reveal" style={item(2)}>
@@ -545,7 +574,7 @@ export default function InvitationClient({ dateStrings: d }: { dateStrings: Date
       </footer>
 
       <noscript>
-        <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        <style>{NOSCRIPT_CSS}</style>
       </noscript>
     </main>
   );
